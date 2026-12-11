@@ -7,3 +7,4 @@ const getAllProducts = async () => {
 };
 
 getAllProducts();
+const products = await res.json();
