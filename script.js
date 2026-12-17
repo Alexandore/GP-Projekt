@@ -2,14 +2,16 @@
 const API_URL = 'https://dummyjson.com/products';
 
 const getAllProducts = async () => {
-  const res = await fetch('https://dummyjson.com/products?limit=194');
+  const res = await fetch(API_URL + "?limit=194");
   const products = await res.json();
-  //console.log(products);
-  console.table(products.products, ["id", "title", "category"]);
+  
+  allProducts = products.products.filter(product => 
+    selectedProductIds.includes(product.id)
+  );
+  
+  console.log(allProducts);
+  console.log(allProducts.length);
 };
-
-getAllProducts();
-//const products = await res.json();
 
 
 //---------------------------------------------------
@@ -78,7 +80,32 @@ const selectedProductIds = [
   17, 19, 24,
   27, 20, 38,
   48, 76
-]; // ÅTERKOMMER
+]; // HÄR HAR VI VALT UT VÅRA PRODUKTER IFRÅN API VI HAR FÅTT ATT VÄLJA PRODUKTER IFRÅN.
 
 //-----------------------------------------------------------
 
+// 4. RENDERING AV PRODUKTER
+
+const renderProducts = (products) => {
+  productList.innerHTML = "";
+
+  products.forEach(product => { // GÅR IGENOM VARJE ENSKILD PRODUKT I VÅRAN ARRAY.
+    const productCard = document.createElement("article"); // SKAPAR ETT NYTT HTML-ELEMENT FÖR DEN AKTUELLA PRODUKTEN.
+    productCard.classList.add("product-card"); // TILLDELAR ELEMENTET CSS-KLASSEN PRODUCT-CARD SOM VI TIDIGARESKAPAT.
+    productCard.innerHTML = `
+    <img src="${product.thumbnail}" alt="${product.title}">
+    <div class="product-info">
+      <p class="product-category">${product.category}</p>
+      <h3>${product.title}</h3>
+      <p class="product-price">"${product.price}"</p>
+      <button class="add-to-cart" data-id="${product.id}">
+          Lägg i varukorg
+      </button>
+    </div>
+    `
+  }); // AVSLUTAR VÅRAN FOREACH().
+};
+
+//-----------------------------------------------------------
+
+getAllProducts();
