@@ -1,16 +1,274 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Webbshop</title>
+    <title>Jordnära | Från jord till bord</title>
 </head>
+
 <body>
 
-    <h1></h1>
-    
+    <!-- HEADER OCH NAVIGATION -->
+
+    <header id="hem">
+
+        <nav class="navbar">
+
+            <a href="#hem" class="logo">Jordnära</a>
+
+            <ul>
+                <li>
+                    <a href="#produkter" class="nav-active">
+                        Gårdsbutiken
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#om-oss">Om Jordnära</a>
+                </li>
+
+                <li>
+                    <button id="cart-button" type="button">
+                        Varukorg - <span id="cart-count">0</span>
+                    </button>
+                </li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- VÄLKOMSTSEKTION -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <p class="hero-slogan">Från jord till bord</p>
+
+            <h1>Smaker från den svenska landsbygden</h1>
+
+            <p class="hero-description">
+                Upptäck naturens råvaror, gårdens favoriter
+                och skafferiets skatter. En gårdsbutik med
+                kärlek till jorden, maten och människorna
+                bakom den.
+            </p>
+
+        </div>
+
+        <img
+            src="bilder/gp-projekt-gård.png"
+            alt="En vacker gård på den svenska landsbygden"
+            class="hero-image"
+        >
+
+    </section>
+
+
+    <!-- WEBBSIDANS HUVUDLAYOUT -->
+
+    <div class="layout">
+
+
+        <!-- KATEGORIER OCH FILTRERING -->
+
+        <aside class="sidebar">
+
+            <h2>Kategorier</h2>
+
+            <div class="category-list">
+
+                <button class="category-button active"
+                        data-category="alla"
+                        type="button">
+                    Alla produkter
+                </button>
+
+                <button class="category-button"
+                        data-category="frukt"
+                        type="button">
+                    Frukt &amp; bär
+                </button>
+
+                <button class="category-button"
+                        data-category="gronsaker"
+                        type="button">
+                    Grönsaker
+                </button>
+
+                <button class="category-button"
+                        data-category="mejeriprodukter"
+                        type="button">
+                    Ägg &amp; mejeri
+                </button>
+
+                <button class="category-button"
+                        data-category="kott-fisk"
+                        type="button">
+                    Kött &amp; fisk
+                </button>
+
+                <button class="category-button"
+                        data-category="skafferi"
+                        type="button">
+                    Skafferi
+                </button>
+
+                <button class="category-button"
+                        data-category="koksprodukter"
+                        type="button">
+                    Köksprodukter
+                </button>
+
+            </div>
+
+
+            <!-- KATEGORIMENY FÖR MOBIL -->
+
+            <div class="mobile-filter">
+
+                <label for="category-filter">Kategori</label>
+
+                <select id="category-filter">
+                    <option value="alla">Alla produkter</option>
+                    <option value="frukt">Frukt &amp; bär</option>
+                    <option value="gronsaker">Grönsaker</option>
+                    <option value="mejeriprodukter">Ägg &amp; mejeri</option>
+                    <option value="kott-fisk">Kött &amp; fisk</option>
+                    <option value="skafferi">Skafferi</option>
+                    <option value="koksprodukter">Köksprodukter</option>
+                </select>
+
+            </div>
+
+        </aside>
+
+
+        <!-- PRODUKTSEKTION -->
+
+        <main id="produkter">
+
+            <div class="product-header">
+
+                <h2 id="product-heading">Alla produkter</h2>
+
+                <div class="sort-container">
+
+                    <label for="sort-products">Sortera efter</label>
+
+                    <select id="sort-products">
+                        <option value="standard">Standard</option>
+                        <option value="lagsta-pris">Pris, lägst först</option>
+                        <option value="hogsta-pris">Pris, högst först</option>
+                        <option value="namn-a-o">Namn A-Ö</option>
+                        <option value="namn-o-a">Namn Ö-A</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- LADDNING OCH FELMEDDELANDEN -->
+
+            <p id="product-message" role="status"></p>
+
+
+            <!-- PRODUKTER SOM SKAPAS VIA JAVASCRIPT -->
+
+            <div id="product-list"></div>
+
+        </main>
+
+    </div>
+
+
+    <!-- VARUKORG -->
+
+    <section id="cart" hidden aria-labelledby="cart-heading">
+
+        <div class="cart-header">
+
+            <h2 id="cart-heading">Din varukorg</h2>
+
+            <button id="close-cart" type="button">
+                Stäng
+            </button>
+
+        </div>
+
+
+        <!-- KUNDENS VALDA PRODUKTER -->
+
+        <div id="cart-items"></div>
+
+
+        <!-- TOTALPRIS OCH BESTÄLLNING -->
+
+        <div class="cart-summary">
+
+            <p class="cart-total-row">
+                Totalt
+                <strong>
+                    <span id="cart-total">0</span> kr
+                </strong>
+            </p>
+
+            <button id="checkout-button" type="button">
+                Slutför köp
+            </button>
+
+            <p id="cart-message" role="status"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER OCH INFORMATION OM JORDNÄRA -->
+
+    <footer id="om-oss">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <h2>Jordnära</h2>
+
+                <p>Från jord till bord.</p>
+
+            </div>
+
+            <div class="footer-info">
+
+                <h3>Om Jordnära</h3>
+
+                <p>
+                    En digital gårdsbutik inspirerad av
+                    landsbygden, naturen och kärleken
+                    till goda råvaror.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>Jordnära – Närmare naturen, närmare maten.</p>
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
 
     <script src="script.js"></script>
+
 </body>
+
 </html>

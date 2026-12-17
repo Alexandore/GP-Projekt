@@ -1,10 +1,84 @@
+// DENNA RADEN OVANFÖR FETCHAR ALLA 194 PRODUKTER från API
 const API_URL = 'https://dummyjson.com/products';
 
 const getAllProducts = async () => {
   const res = await fetch('https://dummyjson.com/products?limit=194');
   const products = await res.json();
-  console.log(products);
+  //console.log(products);
+  console.table(products.products, ["id", "title", "category"]);
 };
 
 getAllProducts();
-const products = await res.json();
+//const products = await res.json();
+
+
+//---------------------------------------------------
+
+// 1. DOM-REFERENSER - KOPPLING TILL HTML
+
+// DENA RADEN HÄMTAR HTML-ELEMENTET DÄR VÅRA PRODUKTER SKA VISAS.
+const productList = document.getElementById("product-list");
+
+// HÄR HÄMTAR VI KATEGORIMENYN SOM ANVÄNDAS FÖR ATT FILTRERA PRODUKTERNA I MOBILVERSIONEN.
+const categoryFilter = document.getElementById("category-filter");
+
+// HÄR HÄMTAR VI SORTERINGSMENYN SOM LÅTER ANVÄNDAREN SORTERA PRODUKTERNA EFTER PRIS OCH NAMN.
+const sortProducts = document.getElementById("sort-products");
+
+// HÄR HÄMTAR VI ELEMENTET DÄR LADDNINGSMEDDELANDEN, FELMEDDELANDEN OCH ANNAN INFORMATION SKA VISAS SENARE
+const productMessage = document.getElementById("product-message");
+
+// HÄR HÄMTAR VI PRODUKTRUBRIKEN SOM BLA VISAR ALLA PRODUKTER, SKA SENARE KUNNA ÄNDRAS BEROENDE PÅ KATEGORI ANVÄNDAREN VALT.
+const productHeading = document.getElementById("product-heading");
+
+// HÄR HÄMTAR VI ALLA KATEGORIKNAPPAR SOM ANVÄNDS I DATAVERSIONEN.
+const categoryButtons = document.querySelectorAll(".category-button");
+
+// HÄR HÄMTAR VI KNAPPEN I NAVIGATIONSMENYN SOM ANVÄNDAREN KLICKAR PÅ FÖR ATT ÖPPNA VARUKORGEN.
+const cartButton = document.getElementById("cart-button");
+
+// HÄR HÄMTAR VI ELEMENTET SOM VISAR TOTALA ANTALET PRODUKTER I VARUKORGEN SAMT LÄGGER TILL ELLER TAR BORT AUTOMATISKT.
+const cartCount = document.getElementById("cart-count");
+
+// HÄR HÄMTAR VI HELA VARUKORGENS HTML-ELEMENT SÅ VI KAN ÖPPNA OCH STÄNGA DEN.
+const cart = document.getElementById("cart");
+
+// HÄR HÄMTAR VI KNAPPEN SOM STÄNGER VARUKORGEN.
+const closeCart = document.getElementById("close-cart");
+
+// HÄR HÄMTAR VI HTML-ELEMENTET DÄR JS SENARE SKA VISA ALLA PRODUKTERNA ANVÄNDAREN HAR LAGT I VARUKORGEN.
+const cartItems = document.getElementById("cart-items");
+
+// HÄR ÄR DET SAMMANLAGDA PRISET FÖR ALLA PRODUKTER I VARUKORGEN.
+const cartTotal = document.getElementById("cart-total");
+
+// HÄR ÄR KNAPPEN FÖR SLUTFÖR KÖPET.
+const checkoutButton = document.getElementById("checkout-button");
+
+// HÄR VISAS MEDDELANDET I VARUKORGEN EXEMPELVIS ORDERBEKRÄFTELSEN.
+const cartMessage = document.getElementById("cart-message");
+
+//-----------------------------------------------------------
+
+// 2. VARIABLER OCH DATALAGRING
+
+let allProducts = []; // LAGRAR MINA UTVALDA PRODUKTER.
+let shoppingCart = []; // LAGRAR KUNDENS PRODUKTER I VARUKORGEN.
+let selectedCategory = "alla"; // HÅLLER REDA PÅ VALD KATEGORI ANVÄNDAREN VALT.
+let selectedSort = "standard"; // HÅLLER REDA PÅ VALD SORTERING ANVÄNDAREN VALT.
+
+//-----------------------------------------------------------
+
+// 3. API OCH PRODUKTURVAL
+
+const selectedProductIds = [
+  16, 31, 33, 40, 30,
+  21, 35, 25, 26, 37,
+  23, 32,
+  17, 19, 24,
+  27, 20, 38,
+  48, 76
+]; // ÅTERKOMMER
+
+//-----------------------------------------------------------
+
