@@ -9,7 +9,7 @@ const getAllProducts = async () => {
     selectedProductIds.includes(product.id)
   );
   
-  console.log(allProducts);
+  console.table(allProducts, ["id", "title", "category"]);
   console.log(allProducts.length);
   renderProducts(allProducts); // SKICKAR UTVALDA PRODUKTER TILL RENDERINGSFUNKTIONEN
 };
@@ -74,14 +74,16 @@ let selectedSort = "standard"; // HÅLLER REDA PÅ VALD SORTERING ANVÄNDAREN VA
 
 // 3. API OCH PRODUKTURVAL
 
-const selectedProductIds = [
-  16, 31, 33, 40, 30,
-  21, 35, 25, 26, 37,
-  23, 32,
-  17, 19, 24,
-  27, 20, 38,
-  48, 76
-]; // HÄR HAR VI VALT UT VÅRA PRODUKTER IFRÅN API VI HAR FÅTT ATT VÄLJA PRODUKTER IFRÅN.
+const productCategories = {
+  frukt: [16, 31, 33, 40, 30],
+  gronsaker: [21, 35, 25, 26, 37],
+  mejeriprodukter: [23, 32],
+  "kott-fisk": [17, 19, 24],
+  skafferi: [27, 20, 38],
+  koksprodukter: [48, 76]
+};
+
+const selectedProductsIds = Object.values(productCategories).flat();
 
 //-----------------------------------------------------------
 
