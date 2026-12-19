@@ -11,6 +11,7 @@ const getAllProducts = async () => {
   
   console.log(allProducts);
   console.log(allProducts.length);
+  renderProducts(allProducts); // SKICKAR UTVALDA PRODUKTER TILL RENDERINGSFUNKTIONEN
 };
 
 
@@ -97,15 +98,20 @@ const renderProducts = (products) => {
     <div class="product-info">
       <p class="product-category">${product.category}</p>
       <h3>${product.title}</h3>
-      <p class="product-price">"${product.price}"</p>
+      <p class="product-price">${product.price}</p>
       <button class="add-to-cart" data-id="${product.id}">
           Lägg i varukorg
       </button>
     </div>
-    `
+    `;
+    productList.appendChild(productCard);
   }); // AVSLUTAR VÅRAN FOREACH().
 };
 
-//-----------------------------------------------------------
-
 getAllProducts();
+
+// CENTRALA DELEN AV AV MITT PROJEKT ALLT UPPÅT
+
+//--------------------------------------------------------------------------
+
+//
