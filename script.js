@@ -83,7 +83,7 @@ const productCategories = {
   koksprodukter: [48, 76]
 };
 
-const selectedProductsIds = Object.values(productCategories).flat();
+const selectedProductIds = Object.values(productCategories).flat();
 
 //-----------------------------------------------------------
 
@@ -116,4 +116,30 @@ getAllProducts();
 
 //--------------------------------------------------------------------------
 
-//
+// 5. FILTRERING AV PRODUKTER
+
+const filterProducts = () => { // SKAPAR VÅR FILTRERINGSFUNKTION.
+  let filteredProducts = allProducts; // UTGÅR FRÅN SAMTLIGA 20 PRODUKTER.
+
+  if (selectedCategory !== "alla") { // KONTROLLERAR OM KUNDEN HAR VALT EN SPECIFIK KATEGORI.
+    filteredProducts = allProducts.filter(product => // FILTRERAR PRODUKTLISTAN.
+      productCategories[selectedCategory].includes(product.id) // HÄMTAR PRODUKT-ID FÖR DEN VALDA KATEGORIN.
+    );  // INCLUDES(PRODUCT.ID) // KONTROLLERAR OM PRODUKTEN TILLHÖR KATEGORIN.
+  }
+  renderProducts(filteredProducts); // VISAR RESULTATET PÅ HEMSIDAN.
+};
+
+categoryButtons.forEach(button => { // GÅR IGENOM ALLA KATEGORI KNAPPAR I HTML.
+  button.addEventListener("click", () => { // LYSSNAR EFTER ETT KLICK PÅ KNAPPEN.
+    selectedCategory = button.dataset.category; // SPARAR KATEGORIN SOM KUNDEN HAR VALT.
+    
+    categoryButtons.forEach(btn => { // GÅR IGENOM SAMTLIGA KATEGORIKNAPPAR.
+      btn.classList.remove("active"); // TARBORT DEN GRÖNA MARKERINGEN FRÅN VARJE KNAPP.
+    });
+
+    button.classList.add("active"); // LÄGGER TILL DEN GRÖNA MARKERINGEN PÅ KNAPPEN KUNDEN KLICKADE PÅ.
+    productHeading.textContent = button.textContent.trim();
+    
+    filterProducts(); // ANROPAR FILTRERINGSFUNKTIONEN.
+  }); // AVSLUTAR HÄNDELSELYSSNAREN.
+}); // AVSLUTAR FOREACH().
