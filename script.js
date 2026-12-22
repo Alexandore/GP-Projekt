@@ -132,7 +132,8 @@ const filterProducts = () => { // SKAPAR VÅR FILTRERINGSFUNKTION.
 categoryButtons.forEach(button => { // GÅR IGENOM ALLA KATEGORI KNAPPAR I HTML.
   button.addEventListener("click", () => { // LYSSNAR EFTER ETT KLICK PÅ KNAPPEN.
     selectedCategory = button.dataset.category; // SPARAR KATEGORIN SOM KUNDEN HAR VALT.
-    
+    categoryFilter.value = selectedCategory; // UPPDATERAR MOBILMENYN MED KATEGORIN SOM KUNDEN HAR VALT PÅ DATORN
+
     categoryButtons.forEach(btn => { // GÅR IGENOM SAMTLIGA KATEGORIKNAPPAR.
       btn.classList.remove("active"); // TARBORT DEN GRÖNA MARKERINGEN FRÅN VARJE KNAPP.
     });
@@ -143,3 +144,11 @@ categoryButtons.forEach(button => { // GÅR IGENOM ALLA KATEGORI KNAPPAR I HTML.
     filterProducts(); // ANROPAR FILTRERINGSFUNKTIONEN.
   }); // AVSLUTAR HÄNDELSELYSSNAREN.
 }); // AVSLUTAR FOREACH().
+
+// FILTRERING I MOBILVERSIONEN
+
+categoryFilter.addEventListener("change", () => { // LYSSNAR EFTER NÄR KUNDEN ÄNDRAR I KATEGORI MOBILMENYN.
+  selectedCategory = categoryFilter.value; // SPARAR VÄRDET FRÅN KATEGORIN SOM KUNDEN HAR VALT.
+  filterProducts(); // ANROPAR FILTRERINGSFUNKTIONEN FÖR ATT VISA PRODUKTERNA I DEN VALDA KATEGORIN.
+});
+
