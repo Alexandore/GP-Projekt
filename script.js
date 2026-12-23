@@ -187,3 +187,24 @@ sortProducts.addEventListener("change", () => { // LYSSNAR EFTER NÄR KUNDEN ÄN
 cartButton.addEventListener("click", () => { // LYSSNAR EFTER NÄR KUNDEN KLICKAR PÅ VARUKORGSKNAPPEN.
   cart.hidden = false; // TAR BORT VARUKORGENS DOLDA TILLSTÅND SÅ ATT DEN VISAS PÅ HEMSIDAN.
 });
+
+// STÄNG VARUKORGEN
+
+closeCart.addEventListener("click", () => { // LYSSNAR EFTER NÄR KUNDEN KLICKAR PÅ STÄNGNINGSKNAPPEN.
+  cart.hidden = true; // DÖLJER VARUKORGEN FRÅN HEMSIDAN.
+});
+
+let shoppingCart = [];
+
+// LÄGGA TILL PRODUKTER I VARUKORGEN 
+
+const addToCart = (productId) => { // SKAPAR EN FUNKTION SOM TAR EMOT PRODUKTENS ID.
+  const selectedProduct = allProducts.find(product => product.id === productId); // LETAR EFTER PRODUKTEN SOM MATCHAR DET MOTTAGNA PRODUKT.ID:T.
+
+  if (!selectedProduct) { // KONTROLLERAR OM PRODUKTEN INTE HITTADES.
+    return; // AVSLUTAR FUNKTIONEN OM PRODUKTEN INTE FINNS.
+  }
+
+  const existingProduct = shoppingCart.find(product => product.id === productId); // KONTROLLERAR OM PRODUKTEN REDAN FINNS I VARUKORGEN.
+
+};
