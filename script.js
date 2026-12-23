@@ -119,13 +119,23 @@ getAllProducts();
 // 5. FILTRERING AV PRODUKTER
 
 const filterProducts = () => { // SKAPAR VÅR FILTRERINGSFUNKTION.
-  let filteredProducts = allProducts; // UTGÅR FRÅN SAMTLIGA 20 PRODUKTER.
+  let filteredProducts = allProducts.slice(); // SKAPAR EN KOPIA AV PRODUKTARRAYEN FÖR ATT BEVARA ORGINALARRAYEN.
 
   if (selectedCategory !== "alla") { // KONTROLLERAR OM KUNDEN HAR VALT EN SPECIFIK KATEGORI.
     filteredProducts = allProducts.filter(product => // FILTRERAR PRODUKTLISTAN.
       productCategories[selectedCategory].includes(product.id) // HÄMTAR PRODUKT-ID FÖR DEN VALDA KATEGORIN.
     );  // INCLUDES(PRODUCT.ID) // KONTROLLERAR OM PRODUKTEN TILLHÖR KATEGORIN.
   }
+  if (selectedSort === "lagsta-pris") { // KONTROLLERAR OM KUNDEN HAR VALT ATT SORTERA EFTER LÄGSTA PRIS.
+    filteredProducts.sort((a, b) => a.price - b.price); // SORTERAR PRODUKTERNA FRÅN LÄGSTA TILL HÖGSTA PRIS.
+  } else if (selectedSort === "hogsta-pris") { // KONTROLLERAR OM KUNDEN HAR VALT ATT SORTERA EFTER HÖGSTA PRIS.
+    filteredProducts.sort((a, b) => b.price - a.price); // SORTERAR PRODUKTERNA FRÅN HÖGSTA TILL LÄGSTA PRIS.
+  } else if (selectedSort === "namn-a-o") { // KONTROLLERAR OM KUNDEN HAR VALT ATT SORTERA PRODUKTNAMN FRÅN A TILL Ö.
+    filteredProducts.sort((a, b) => a.title.localeCompare(b.title, "sv")); // JÄMFÖR PRODUKTNAMNEN OCH SORTERAR DEM I ALFABETISK ORDNING.
+  } else if (selectedSort === "namn-o-a") { // KONTROLLERAR OM KUNDEN HAR VALT ATT SORTERA PRODUKTNAMN FRÅN Ö TILL A.
+    filteredProducts.sort((a, b) => b.title.localeCompare(a.title, "sv")); // SORTERAR PRODUKTNAMNEN I OMVÄND ORDNING.
+  }
+
   renderProducts(filteredProducts); // VISAR RESULTATET PÅ HEMSIDAN.
 };
 
@@ -149,6 +159,31 @@ categoryButtons.forEach(button => { // GÅR IGENOM ALLA KATEGORI KNAPPAR I HTML.
 
 categoryFilter.addEventListener("change", () => { // LYSSNAR EFTER NÄR KUNDEN ÄNDRAR I KATEGORI MOBILMENYN.
   selectedCategory = categoryFilter.value; // SPARAR VÄRDET FRÅN KATEGORIN SOM KUNDEN HAR VALT.
+  
+  categoryButtons.forEach(button => { // GÅR IGENOM ALLA KATEGORIKNAPPAR.
+    button.classList.remove("active"); // TAR BORT DEN GRÖNA MARKERINGEN FRÅN KNAPPEN.
+
+    if (button.dataset.category === selectedCategory) { // KONTROLLERAR OM KNAPPENS KATEGORI MATCHAR KUNDENS VAL.
+      button.classList.add("active"); // MARKERAR KNAPPEN SOM TILLHÖR DEN VALDA KATEGORIN.
+      productHeading.textContent = button.textContent.trim(); // UPPDATERAR PRODUKTRUBRIKEN MED KATEGORINS NAMN.
+    }
+  });
   filterProducts(); // ANROPAR FILTRERINGSFUNKTIONEN FÖR ATT VISA PRODUKTERNA I DEN VALDA KATEGORIN.
 });
 
+//------------------------------------------------------------------------------
+
+// 6. SORTERING AV PRODUKTER
+
+sortProducts.addEventListener("change", () => { // LYSSNAR EFTER NÄR KUNDEN ÄNDRAR SORTERINGSALTERNATIV.
+  selectedSort = sortProducts.value; // SPARAR SORTERINGALTERNATIVET SOM KUNDEN HAR VALT.
+  filterProducts(); // ANROPAR FUNKTIONEN SOM FILTRERAR, SORTERAR OCH VISAR PRODUKTERNA.
+});
+
+//------------------------------------------------------------------------------
+
+// 7. ÖPPNA VARUKOROGEN
+
+cartButton.addEventListener("click", () => { // LYSSNAR EFTER NÄR KUNDEN KLICKAR PÅ VARUKORGSKNAPPEN.
+  cart.hidden = false; // TAR BORT VARUKORGENS DOLDA TILLSTÅND SÅ ATT DEN VISAS PÅ HEMSIDAN.
+});
