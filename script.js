@@ -107,6 +107,12 @@ const renderProducts = (products) => {
     </div>
     `;
     productList.appendChild(productCard);
+
+    const addButton = productCard.querySelector(".add-to-cart"); // HÄMTAR KNAPPEN FRÅN DET AKTUELLA PRODUKTKORTET.
+    addButton.addEventListener("click", () => { // LYSSNAR EFTER NÄR KUNDE KLICKAR PÅ KNAPPEN.
+      addToCart(product.id); // ANROPAR VARUKORGSFUNKTIONEN OCH SKCIKAR MED PRODUKTENS ID.
+    });
+
   }); // AVSLUTAR VÅRAN FOREACH().
 };
 
@@ -194,8 +200,6 @@ closeCart.addEventListener("click", () => { // LYSSNAR EFTER NÄR KUNDEN KLICKAR
   cart.hidden = true; // DÖLJER VARUKORGEN FRÅN HEMSIDAN.
 });
 
-let shoppingCart = [];
-
 // LÄGGA TILL PRODUKTER I VARUKORGEN 
 
 const addToCart = (productId) => { // SKAPAR EN FUNKTION SOM TAR EMOT PRODUKTENS ID.
@@ -207,4 +211,57 @@ const addToCart = (productId) => { // SKAPAR EN FUNKTION SOM TAR EMOT PRODUKTENS
 
   const existingProduct = shoppingCart.find(product => product.id === productId); // KONTROLLERAR OM PRODUKTEN REDAN FINNS I VARUKORGEN.
 
+  if (existingProduct) { // KONTROLLERAR OM PRODUKTEN REDAN FINNS I VARUKORGEN.
+    existingProduct.quantity += 1; // ÖKAR ANTALET AV DEN BEFINTLIGA PRODUKTEN MED 1.
+  } else { // KÖRS OM PRODUKTEN INTE REDAN FINNS I VARUKORGEN.
+    shoppingCart.push ({ // LÄGGER TILL ETT NYTT PRODUKTOBJEKT I VARUKORGEN.
+      id: selectedProduct.id, // HÄMTAR PRODUKTENS ID.
+      title: selectedProduct.title, // HÄMTAR PRODUKTENS NAMN.
+      price: selectedProduct.price, // HÄMTAR PRODUKTENS PRIS.
+      thumbnail: selectedProduct.thumbnail, // HÄMTAR PRODUKTENS BILD.
+      quantity: 1 // ANGER ATT KUNDEN LÄGGER TILL ETT ECEMPLAR AV PRODUKTEN.
+    }) // AVSLUTAR OBJEKTET OCH PUSH-METODEN.
+  }
+console.table(shoppingCart); // KONTROLLERAR HUR PRODUKTERNA LAGRAS I VARUKORGEN.
+renderCart(); // UPPDATERAR VARUKORGENS VISUELLA INNEHÅLL EFTER ATT EN PRODUKT LAGTS TILL.
 };
+
+//-----------------------------------------------------------------------------------
+
+// RENDERING AV PRODUKTERNA I VARUKORGEN.
+
+const renderCart = () => { // SKAPAR FUNKTIONEN SOM VIAR VARUKORGENS INNEHÅLL.
+  cartItems.innerHTML = ""; // RENSAR VARUKORGENS TIDIGARE HTML-INNEHÅLL.
+
+  shoppingCart.forEach(product => { // GÅR IGENOM VARJE PRODUKTOBJEKT I VARUKORGEN.
+    const cartItem = document.createElement("article"); // SKAPAR ETT HTML-ELEMENT FÖR PRODUKTEN.
+    cartItem.classList.add("cart-item"); // TILLDELAR ELEMENTET CSS-KLASSEN CART-ITEM.
+
+    cartItem.innerHTML = `
+      <h3>${product.title}</h3>
+      <p>Pris: ${product.price}</p>
+      <div class="cart-controls">
+        <button type="button" class="decrease-quantity">-</button>
+        <span>${product.quantity}</span>
+        <button type="button" class="increase-quantity">+</button>
+        <button type="button" class="remove-item">Ta bort</button>
+      </div>
+    `; // SKAPAR PRODUKTENS HTML-INNEHÅLL I VARUKORGEN.
+
+    cartItems.appendChild(cartItem); // LÄGGER TILL PRODUKTENS HTML-ELEMENT I VARUKORGEN.
+
+    const increaseButton = cartItem.querySelector(".increase-quantity"); // HÄMTAR PLUSKNAPPEN FÖR DEN AKTUELLA PRODUKTEN.
+    increaseButton.addEventListener("click", () => { // LYSSNAR EFTER NÄR KUNDEN KLICKAR PÅ PLUSKNAPPEN.
+      addToCart(product.id); // ANROPAR BEFINTLIG FUNKTION FÖR ATT ÖKA PRODUKTENS ANTAL.
+    });
+
+    const decreaseButton = cartItem.querySelector(".decrease-quantity"); // HÄMTAR MINUSKNAPPEN FÖR DEN AKTUELLA PRODUKTEN.
+    decreaseButton.addEventListener("click", () => { // LYSSNAR EFTER NÄR KUNDEN KLICKAR PÅ MINUKNAPPEN.
+      if (product.quantity > 1) { // KONTROLLERAR ATT PRODUKTENS ANTAL ÄR STÖRRE ÄN 1.
+        product.quantity -= 1; // MINSKAR PRODUKTENS ANTAL MED 1.
+        renderCart(); // UPPDATERAR VARUKORGENS VISUELLA INNEHÅLL.
+      }
+    });
+
+  }); // AVSLUTAR FOREACH-METODEN
+} // AVSLUTAR RENDERINGSFUNKTIONEN.
