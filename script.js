@@ -222,7 +222,7 @@ const addToCart = (productId) => { // SKAPAR EN FUNKTION SOM TAR EMOT PRODUKTENS
       quantity: 1 // ANGER ATT KUNDEN LÄGGER TILL ETT ECEMPLAR AV PRODUKTEN.
     }) // AVSLUTAR OBJEKTET OCH PUSH-METODEN.
   }
-console.table(shoppingCart); // KONTROLLERAR HUR PRODUKTERNA LAGRAS I VARUKORGEN.
+cartMessage.textContent = ""; // RENSAR TIDIGARE ORDERBEKRÄFTELSE NÄR KUNDEN LÄGGER TILL EN PRODUKT.
 renderCart(); // UPPDATERAR VARUKORGENS VISUELLA INNEHÅLL EFTER ATT EN PRODUKT LAGTS TILL.
 };
 
@@ -285,3 +285,15 @@ const renderCart = () => { // SKAPAR FUNKTIONEN SOM VIAR VARUKORGENS INNEHÅLL.
   cartCount.textContent = totalQuantity; // UPPDATERAR ANTALET PRODUKTER I NAVIGATIONSMENYN.
   checkoutButton.disabled = shoppingCart.length === 0; // INAKTIVERAR KÖPKNAPPEN OM VARUKORGEN ÄR TOM.
 } // AVSLUTAR RENDERINGSFUNKTIONEN.
+renderCart();
+
+// 8. SLUTFÖR KÖP OCH ORDERBEKRÄFTELSE
+
+checkoutButton.addEventListener("click", () => { // LYSSNAR EFTER NÄR KUDEN KLICKAR PÅ SLUTFÖR KÖP.
+  if (shoppingCart.length > 0) { // KONTROLLERAR ATT VARUKORGEN INNEHÅLLER PRODUKTER.
+    shoppingCart = []; // TÖMMER VARUKORGEN GENOM ATT TILLDELA EN TOM ARRAY.
+    renderCart(); // UPPDATERAR VARUKORGEN, TOTALPRISET OCH ANTALET I NAVIGATIONEN.
+    cartMessage.textContent = "Tack för ditt köp! Din beställning är mottagen."; // VISAR ORDERBEKRÄFTELSE.
+    cartMessage.classList.add("success");  // TILLDELAR MEDDELANDET DEN GRÖNA CSS-KLASSEN.
+  }
+});
