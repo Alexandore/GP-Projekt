@@ -233,6 +233,11 @@ renderCart(); // UPPDATERAR VARUKORGENS VISUELLA INNEHÅLL EFTER ATT EN PRODUKT 
 const renderCart = () => { // SKAPAR FUNKTIONEN SOM VIAR VARUKORGENS INNEHÅLL.
   cartItems.innerHTML = ""; // RENSAR VARUKORGENS TIDIGARE HTML-INNEHÅLL.
 
+  if (shoppingCart.length === 0) { // KONTROLLERAR OM VARUKORGEN ÄR TOM.
+    cartItems.innerHTML = '<p class="empty-cart">Din varukorg är tom.</p>'; // VISAR ETT MEDDELANDE NÄR VARUKORGEN ÄR TOM.
+  }
+
+
   shoppingCart.forEach(product => { // GÅR IGENOM VARJE PRODUKTOBJEKT I VARUKORGEN.
     const cartItem = document.createElement("article"); // SKAPAR ETT HTML-ELEMENT FÖR PRODUKTEN.
     cartItem.classList.add("cart-item"); // TILLDELAR ELEMENTET CSS-KLASSEN CART-ITEM.
@@ -263,5 +268,20 @@ const renderCart = () => { // SKAPAR FUNKTIONEN SOM VIAR VARUKORGENS INNEHÅLL.
       }
     });
 
+    const removeButton = cartItem.querySelector(".remove-item"); // HÄMTAR KNAPPEN SOM TAR BORT PRODUKTEN.
+    removeButton.addEventListener("click", () => { // LYSSNAR EFTER NÄR KUNDEN KLICKAR PÅ TA BORT.
+      shoppingCart = shoppingCart.filter(item => item.id !== product.id); // BEHÅLLER ALLA PRODUKTER UTOM DEN KUNDEN VILL TA BORT.
+      renderCart(); // UPPDATERAR VARUKORGENS VISUELLA INNEHÅLL.
+    });
   }); // AVSLUTAR FOREACH-METODEN
+  // BERÄKNING AV VARUKORGENS TOTALPRIS.
+  let totalPrice = 0; // SKAPAR EN VARIABEL MED STARTVÄRDET 0.
+  let totalQuantity = 0; // SKAPAR EN VARIABEL SOM LAGRAR DET TOTALA ANTALET PRODUKTER I VARUKORGEN.
+  for (const product of shoppingCart) { // GÅR IGENOM ALLA PRODUKTER I VARUKORGEN.
+    totalPrice += product.price * product.quantity; // MULTIPLICERAR STYCKPRISET MED ANTALET OCH ADDERAR RESULTATET TILL TOTALPRISET.
+    totalQuantity += product.quantity; // ADDERAR PRODUKTENS ANTAL TILL VARUKORGENS TOTALA ANTAL.
+  }
+  cartTotal.textContent = totalPrice.toFixed(2); // VISAR TOTALPRISET MED TVÅ DECIMALER I HTML.
+  cartCount.textContent = totalQuantity; // UPPDATERAR ANTALET PRODUKTER I NAVIGATIONSMENYN.
+  checkoutButton.disabled = shoppingCart.length === 0; // INAKTIVERAR KÖPKNAPPEN OM VARUKORGEN ÄR TOM.
 } // AVSLUTAR RENDERINGSFUNKTIONEN.
