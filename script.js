@@ -1,17 +1,43 @@
-// DENNA RADEN OVANFÖR FETCHAR ALLA 194 PRODUKTER från API
+// DAPI-ADRESSEM SOM ANVÄNDS FÖR ATT HÄMTA PRODUKTERNA.
 const API_URL = 'https://dummyjson.com/products';
 
 const getAllProducts = async () => {
-  const res = await fetch(API_URL + "?limit=194");
-  const products = await res.json();
-  
-  allProducts = products.products.filter(product => 
-    selectedProductIds.includes(product.id)
-  );
-  
-  console.table(allProducts, ["id", "title", "category"]);
-  console.log(allProducts.length);
-  renderProducts(allProducts); // SKICKAR UTVALDA PRODUKTER TILL RENDERINGSFUNKTIONEN
+  productMessage.textContent = "Laddar produkter..."; // VISAR LADDNINGSMEDDELANDET.
+  productMessage.classList.remove("error"); // TAR BORT TIDIGARE FELMARKERING.
+  productMessage.classList.add("loading"); // TILLDELAR CSS-KLASSEN LOADING.
+
+  try { // FÖRSÖKER HÄMTA PRODUKTERNA FRÅN API.
+    const res = await fetch(API_URL + "?limit=0"); // HÄMTAR PRODUKTERNA FRÅN API.
+
+    if (!res.ok) { // KONTROLLERAR OM HTTP-SVARET INTE ÄR FRAMGÅNGSRIKT.
+      throw new Error("kunde inte hämtar produkter"); // KASTAR ETT FEL SOM FÅNGAS AV CATCH.
+    }
+
+    const products = await res.json(); // OMVANDLAR JSON-SVARET TILL JAVASCRIPT-DATA.
+
+    allProducts = products.products.filter(product => // FILTRERAR PRODUKTERNA FRÅN API.
+      selectedProductIds.includes(product.id) // KONTROLLERAR OM PRODUKTENS ID FINNS I VÅRT URVAL.
+    ); // AVSLUTAR FILTER-METODEN.
+
+    filterProducts();
+
+    productMessage.textContent = ""; // RENSAR LADDNINGSMEDDELANDET.
+    productMessage.classList.remove("loading"); // TAR BORT CSS-KLASSEN LOADING.
+
+  } catch (error) { // FÅNGAR UPP FEL SOM UPPSTÅR INUTI TRY.
+    console.error(error); // VISAR DET TEKNISKA FELET I KONSOLEN.
+    productMessage.classList.remove("loading"); // AVSLUTAR LADDNINGSTILLSTÅNDET.
+    productMessage.classList.add("error"); // TILLDELAR CSS-KLASSEN ERROR.
+    productMessage.textContent = "Kunde inte ladda produkter. Försök igen."; // VISAR FELMEDDELANDET.
+
+    const retryButton = document.createElement("button"); // SKAPAR EN NY HTML-KNAPP.
+    retryButton.textContent = "Försök igen"; // TILLDELAR KNAPPEN EN TEXT.
+    productMessage.appendChild(retryButton); // LÄGGER TILL KNAPPEN I FELMEDDELANDET.
+    
+    retryButton.addEventListener("click", () => { // LYSSNAR EFTER NÄR KUNDEN KLICKAR PÅ KNAPPEN.
+      getAllProducts(); // ANROPAR FUNKTIONEN SOM HÄMTAR PRODUKTERNA PÅ NYTT.
+    });
+  }
 };
 
 
@@ -74,6 +100,9 @@ let selectedSort = "standard"; // HÅLLER REDA PÅ VALD SORTERING ANVÄNDAREN VA
 
 // 3. API OCH PRODUKTURVAL
 
+// PRODUKT-ID:N ÄR HÅRDKODADE FÖR ATT ANPASSA SORTIMENTET  TILL JORDNÄRAS KONCEPT.
+// EGNA KATEGORIER SKAPAS EFTERSOM API:T SAKNAR DEN ÖNSKADE KATEFORIINDELNINGEN.
+// PRODUKTNAMN, BILDER OCH PRISER HÄMTAR DYNAMISKT FRÅN API:T
 const productCategories = {
   frukt: [16, 31, 33, 40, 30],
   gronsaker: [21, 35, 25, 26, 37],
@@ -115,8 +144,6 @@ const renderProducts = (products) => {
 
   }); // AVSLUTAR VÅRAN FOREACH().
 };
-
-getAllProducts();
 
 // CENTRALA DELEN AV AV MITT PROJEKT ALLT UPPÅT
 
@@ -285,15 +312,21 @@ const renderCart = () => { // SKAPAR FUNKTIONEN SOM VIAR VARUKORGENS INNEHÅLL.
   cartCount.textContent = totalQuantity; // UPPDATERAR ANTALET PRODUKTER I NAVIGATIONSMENYN.
   checkoutButton.disabled = shoppingCart.length === 0; // INAKTIVERAR KÖPKNAPPEN OM VARUKORGEN ÄR TOM.
 } // AVSLUTAR RENDERINGSFUNKTIONEN.
-renderCart();
 
 // 8. SLUTFÖR KÖP OCH ORDERBEKRÄFTELSE
 
 checkoutButton.addEventListener("click", () => { // LYSSNAR EFTER NÄR KUDEN KLICKAR PÅ SLUTFÖR KÖP.
   if (shoppingCart.length > 0) { // KONTROLLERAR ATT VARUKORGEN INNEHÅLLER PRODUKTER.
     shoppingCart = []; // TÖMMER VARUKORGEN GENOM ATT TILLDELA EN TOM ARRAY.
-    renderCart(); // UPPDATERAR VARUKORGEN, TOTALPRISET OCH ANTALET I NAVIGATIONEN.
+    renderCart(); // UPPDATERAR VARUKORGEN EFTER ATT KÖPET HAR SLUTFÖRTS.
     cartMessage.textContent = "Tack för ditt köp! Din beställning är mottagen."; // VISAR ORDERBEKRÄFTELSE.
     cartMessage.classList.add("success");  // TILLDELAR MEDDELANDET DEN GRÖNA CSS-KLASSEN.
   }
 });
+
+//------------------------------------------------------------------
+
+// 9. START AV APPLIKATIONEN
+
+renderCart(); // INITIALISERAR VARUKORGEN NÄR HEMSIDAN STARTAR.
+getAllProducts(); // STARTAR HÄMTNINGEN AV PRODUKTER FRÅN API:T.
