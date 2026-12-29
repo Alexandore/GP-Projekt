@@ -845,3 +845,40 @@ select:hover {
         transition: none !important;
     }
 }
+
+/* KNAPP I VÄLKOMSTSEKTIONEN */
+
+.hero-button {
+    display: inline-block;
+    background-color: #f7f3e9;
+    color: #4b5b3d;
+    padding: 15px 30px;
+    margin-top: 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.hero-button:hover {
+    background-color: #4b5b3d;
+    color: #ffffff;
+}
+
+.hero-button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* MJUK SKROLLNING TILL PRODUKTERNA */
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
