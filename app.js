@@ -17,9 +17,9 @@ const getAllProducts = async () => {
 
     allProducts = products.products.filter(product => // FILTRERAR PRODUKTERNA FRÅN API.
       selectedProductIds.includes(product.id) // KONTROLLERAR OM PRODUKTENS ID FINNS I VÅRT URVAL.
-    ); // AVSLUTAR FILTER-METODEN.
+    );
 
-    filterProducts();
+    filterProducts(); // ANROPAR FUNKTIONEN SOM FILTRERAR, SORTERAR OCH VISAR PRODUKTERNA EFTER API-HÄMTNINGEN.
 
     productMessage.textContent = ""; // RENSAR LADDNINGSMEDDELANDET.
     productMessage.classList.remove("loading"); // TAR BORT CSS-KLASSEN LOADING.
