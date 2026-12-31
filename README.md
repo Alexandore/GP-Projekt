@@ -60,7 +60,7 @@ Koden är uppdelad i olika avsnitt med svenska kommentarer för att göra den ty
 
 - index.html – hemsidans struktur.
 - style.css – hemsidans design.
-- script.js – hemsidans funktionalitet.
+- app.js – hemsidans funktionalitet.
 - README.md – projektbeskrivning.
 - bilder/ – lokala bilder.
 
